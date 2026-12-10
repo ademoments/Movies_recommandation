@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>movie_rec package &#8212; movie-rec 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="movie_rec" href="modules.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="movie-rec-package">
+<h1>movie_rec package<a class="headerlink" href="#movie-rec-package" title="Link to this heading">¶</a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+</section>
+<section id="module-movie_rec.engine">
+<span id="movie-rec-engine-module"></span><h2>movie_rec.engine module<a class="headerlink" href="#module-movie_rec.engine" title="Link to this heading">¶</a></h2>
+<p>Moteur de recommandation de films basé sur TF-IDF et la similarité cosinus.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="movie_rec.engine.ContentRecommender">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">movie_rec.engine.</span></span><span class="sig-name descname"><span class="pre">ContentRecommender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stop_words</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'english'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#movie_rec.engine.ContentRecommender" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Système de recommandation basé sur le contenu textuel des films.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="movie_rec.engine.ContentRecommender.vectorizer">
+<span class="sig-name descname"><span class="pre">vectorizer</span></span><a class="headerlink" href="#movie_rec.engine.ContentRecommender.vectorizer" title="Link to this definition">¶</a></dt>
+<dd><p>Vectoriseur TF-IDF de scikit-learn.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="movie_rec.engine.ContentRecommender.df">
+<span class="sig-name descname"><span class="pre">df</span></span><a class="headerlink" href="#movie_rec.engine.ContentRecommender.df" title="Link to this definition">¶</a></dt>
+<dd><p>DataFrame des films indexés.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="movie_rec.engine.ContentRecommender.tfidf_matrix">
+<span class="sig-name descname"><span class="pre">tfidf_matrix</span></span><a class="headerlink" href="#movie_rec.engine.ContentRecommender.tfidf_matrix" title="Link to this definition">¶</a></dt>
+<dd><p>Matrice creuse des représentations TF-IDF.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="movie_rec.engine.ContentRecommender.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#movie_rec.engine.ContentRecommender" title="movie_rec.engine.ContentRecommender"><span class="pre">ContentRecommender</span></a></span></span><a class="headerlink" href="#movie_rec.engine.ContentRecommender.fit" title="Link to this definition">¶</a></dt>
+<dd><p>Ajuste le vectoriseur TF-IDF sur le catalogue fourni.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> – DataFrame préparé contenant les colonnes <code class="docutils literal notranslate"><span class="pre">title</span></code> et <code class="docutils literal notranslate"><span class="pre">soup</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>L’instance courante de <code class="docutils literal notranslate"><span class="pre">ContentRecommender</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="movie_rec.engine.ContentRecommender.recommend">
+<span class="sig-name descname"><span class="pre">recommend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#movie_rec.engine.ContentRecommender.recommend" title="Link to this definition">¶</a></dt>
+<dd><p>Recommande les films les plus proches d’un titre de référence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>title</strong> – Titre du film recherché (insensible à la casse).</p></li>
+<li><p><strong>top_n</strong> – Nombre de recommandations à renvoyer.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Liste de tuples <code class="docutils literal notranslate"><span class="pre">(titre,</span> <span class="pre">score)</span></code> triée par similarité décroissante.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>RuntimeError</strong> – Si <code class="docutils literal notranslate"><span class="pre">fit</span></code> n’a pas été appelé au préalable.</p></li>
+<li><p><strong>ValueError</strong> – Si le titre demandé est absent du catalogue.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">load_movies</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rec</span> <span class="o">=</span> <span class="n">ContentRecommender</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">results</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">recommend</span><span class="p">(</span><span class="s2">"Inception"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-movie_rec.loader">
+<span id="movie-rec-loader-module"></span><h2>movie_rec.loader module<a class="headerlink" href="#module-movie_rec.loader" title="Link to this heading">¶</a></h2>
+<p>Chargement et préparation du catalogue de films TMDB.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="movie_rec.loader.load_movies">
+<span class="sig-prename descclassname"><span class="pre">movie_rec.loader.</span></span><span class="sig-name descname"><span class="pre">load_movies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">csv_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="headerlink" href="#movie_rec.loader.load_movies" title="Link to this definition">¶</a></dt>
+<dd><p>Charge le catalogue de films et prépare la colonne textuelle combinée.</p>
+<p>Si aucun chemin externe n’est fourni, charge le jeu de données embarqué
+dans le package via <code class="docutils literal notranslate"><span class="pre">importlib.resources</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>csv_path</strong> – Chemin optionnel vers un fichier CSV externe contenant les
+colonnes <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">genres</span></code> et <code class="docutils literal notranslate"><span class="pre">overview</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>DataFrame nettoyé contenant une colonne <code class="docutils literal notranslate"><span class="pre">soup</span></code> regroupant genres,
+mots-clés (si présents) et synopsis.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – Si une des colonnes obligatoires est absente du fichier.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">load_movies</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"Avatar"</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="module-movie_rec">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-movie_rec" title="Link to this heading">¶</a></h2>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">movie-rec</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Référence de l'API</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">movie_rec</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">movie_rec package</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="modules.html">movie_rec</a><ul>
+      <li>Previous: <a href="modules.html" title="previous chapter">movie_rec</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/api/movie_rec.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

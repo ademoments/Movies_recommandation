@@ -1,0 +1,13 @@
+movie-rec/
+├── pyproject.toml
+├── README.md
+├── src/
+│   └── movie_rec/
+│       ├── __init__.py
+│       ├── loader.py
+│       ├── engine.py
+│       └── movies.csv
+└── doc/
+    └── source/
+        ├── conf.py
+        └── index.rst
