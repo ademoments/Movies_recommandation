@@ -1,0 +1,29 @@
+# Environnements virtuels
+.venv/
+venv/
+moviEnv/
+env/
+
+# Caches Python & Outils
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build & Packaging
+dist/
+build/
+*.egg-info/
+
+# Documentation générée automatiquement par Sphinx
+doc/_build/
+doc/source/api/
+
+# Fichiers système macOS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+README.md
